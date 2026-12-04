@@ -579,7 +579,191 @@
     requestAnimationFrame(frame);
   }
 
+  // Pointer / Mouse / Touch Input
+  function getCanvasCoords(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
 
+  canvas.addEventListener("pointerdown", (evt) => {
+    if (state.status !== "playing" || !lastLayout) return;
+    const { x, y } = getCanvasCoords(evt);
+    const { cell, rowY, colX } = lastLayout;
+
+    // Check directional chips on selected bead first
+    const selBead = state.beads.find(b => b.id === state.selectedBeadId);
+    if (selBead && !selBead.moving) {
+      const bx = colX(selBead.col) + cell / 2;
+      const by = rowY(selBead.row) + cell / 2;
+      const r = cell * 0.33;
+      if (Math.hypot(x - (bx - r - 12), y - by) <= 15) {
+        slideSelectedBead(-1, selBead);
+        return;
+      }
+      if (Math.hypot(x - (bx + r + 12), y - by) <= 15) {
+        slideSelectedBead(1, selBead);
+        return;
+      }
+    }
+
+    // Check click on any bead
+    for (const bead of state.beads) {
+      const bx = colX(bead.animCol) + cell / 2;
+      const by = rowY(bead.row) + cell / 2;
+      if (Math.hypot(x - bx, y - by) <= cell * 0.42) {
+        state.selectedBeadId = bead.id;
+        AudioFX.playSelect();
+        dragState = { beadId: bead.id, startX: x, handled: false };
+        return;
+      }
+    }
+
+    // Check click on same row as selected bead to slide toward clicked column
+    if (selBead && !selBead.moving) {
+      const ry = rowY(selBead.row);
+      if (y >= ry && y <= ry + cell) {
+        const clickedCol = Math.floor((x - lastLayout.originX) / cell);
+        if (clickedCol >= 0 && clickedCol < state.level.cols && clickedCol !== selBead.col) {
+          slideSelectedBead(clickedCol < selBead.col ? -1 : 1, selBead);
+        }
+      }
+    }
+  });
+
+  window.addEventListener("pointermove", (evt) => {
+    if (!dragState || dragState.handled || state.status !== "playing") return;
+    const { x } = getCanvasCoords(evt);
+    const dx = x - dragState.startX;
+    if (Math.abs(dx) >= 22) {
+      dragState.handled = true;
+      const bead = state.beads.find(b => b.id === dragState.beadId);
+      if (bead) slideSelectedBead(dx > 0 ? 1 : -1, bead);
+    }
+  });
+
+  window.addEventListener("pointerup", () => {
+    dragState = null;
+  });
+
+  // Keyboard Controls
+  function cycleBead(delta) {
+    if (state.beads.length === 0) return;
+    const idx = state.beads.findIndex(b => b.id === state.selectedBeadId);
+    const nextIdx = (idx + delta + state.beads.length) % state.beads.length;
+    state.selectedBeadId = state.beads[nextIdx].id;
+    AudioFX.playSelect();
+  }
+
+  window.addEventListener("keydown", (evt) => {
+    if (overlayPhases.classList.contains("active")) {
+      if (evt.key === "Escape") overlayPhases.classList.remove("active");
+      return;
+    }
+
+    if (evt.key === "m" || evt.key === "M") {
+      toggleSound();
+      return;
+    }
+
+    if (state.status === "menu") {
+      if (evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        loadPhase(0, true);
+      }
+      return;
+    }
+
+    if (state.status === "won") {
+      if (evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        goNextPhase();
+      } else if (evt.key === "r" || evt.key === "R") {
+        loadPhase(state.levelIdx, true);
+      }
+      return;
+    }
+
+    if (state.status === "lost") {
+      if (evt.key === "r" || evt.key === "R" || evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        loadPhase(state.levelIdx, true);
+      }
+      return;
+    }
+
+    if (state.status !== "playing" || overlayPhases.classList.contains("active")) return;
+
+    switch (evt.key) {
+      case "ArrowLeft":
+      case "a":
+      case "A":
+        evt.preventDefault();
+        slideSelectedBead(-1);
+        break;
+      case "ArrowRight":
+      case "d":
+      case "D":
+        evt.preventDefault();
+        slideSelectedBead(1);
+        break;
+      case "ArrowUp":
+      case "w":
+      case "W":
+        evt.preventDefault();
+        cycleBead(-1);
+        break;
+      case "ArrowDown":
+      case "s":
+      case "S":
+      case "Tab":
+        evt.preventDefault();
+        cycleBead(1);
+        break;
+      case "z":
+      case "Z":
+        evt.preventDefault();
+        undoMove();
+        break;
+      case "r":
+      case "R":
+        evt.preventDefault();
+        loadPhase(state.levelIdx, true);
+        break;
+    }
+  });
+
+  function goNextPhase() {
+    if (state.levelIdx < LEVELS.length - 1) {
+      loadPhase(state.levelIdx + 1, true);
+    } else {
+      loadPhase(0, true);
+    }
+  }
+
+  function toggleSound() {
+    const next = !AudioFX.isMuted();
+    AudioFX.setMuted(next);
+    btnSound.innerHTML = next ? "&#128263;" : "&#128266;";
+  }
+
+  // Button Bindings
+  btnStart.addEventListener("click", () => loadPhase(0, true));
+  btnMenuPhases.addEventListener("click", openPhasesDrawer);
+  btnPhases.addEventListener("click", openPhasesDrawer);
+  btnClosePhases.addEventListener("click", () => overlayPhases.classList.remove("active"));
+  btnUndo.addEventListener("click", undoMove);
+  btnRestart.addEventListener("click", () => loadPhase(state.levelIdx, true));
+  btnSound.addEventListener("click", toggleSound);
+  btnNextPhase.addEventListener("click", goNextPhase);
+  btnWinReplay.addEventListener("click", () => loadPhase(state.levelIdx, true));
+  btnLoseRetry.addEventListener("click", () => loadPhase(state.levelIdx, true));
+  btnLosePhases.addEventListener("click", openPhasesDrawer);
+
+  window.addEventListener("resize", resizeCanvas);
+
+  // Boot
   resizeCanvas();
   loadPhase(0, false);
   requestAnimationFrame(frame);
