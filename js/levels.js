@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (10 / 20)
+// Fjord Abacus Phases (13 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -658,5 +658,253 @@ window.FJORD_LEVELS = [
       }
     ],
     "parMoves": 6
+  },
+  {
+    "id": 11,
+    "chapter": "Chapter III: Calving Narrows",
+    "name": "Shattered Reef",
+    "description": "Scattered basalt outcrops create tight abacus pockets. Coordinate two counters on Row 1.",
+    "rows": 4,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 5,
+    "timerSeconds": 48,
+    "calvingEnabled": true,
+    "calvingSeconds": 50,
+    "rocks": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 4
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "val": 1
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "val": 5
+      }
+    ],
+    "targets": [
+      2,
+      0,
+      9,
+      0,
+      4
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.78,
+        "startOffset": 0.1
+      },
+      {
+        "col": 3,
+        "speed": 0.78,
+        "startOffset": 0.6
+      }
+    ],
+    "parMoves": 6
+  },
+  {
+    "id": 12,
+    "chapter": "Chapter III: Calving Narrows",
+    "name": "Dual-Ledger Gauntlet",
+    "description": "Split lanes with 6 beads and rapid 5s friction alternations under a 45s Ledger Lock.",
+    "rows": 4,
+    "cols": 5,
+    "splitRow": 2,
+    "frictionMode": "alternating",
+    "startFriction": "zero",
+    "frictionInterval": 5,
+    "timerSeconds": 45,
+    "calvingEnabled": true,
+    "calvingSeconds": 46,
+    "rocks": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "val": 4
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 5
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "val": 1
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "val": 2
+      }
+    ],
+    "targets": null,
+    "upperTargets": [
+      0,
+      4,
+      3,
+      2,
+      0
+    ],
+    "lowerTargets": [
+      0,
+      5,
+      0,
+      2,
+      1
+    ],
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.85,
+        "startOffset": 0.35
+      }
+    ],
+    "parMoves": 6
+  },
+  {
+    "id": 13,
+    "chapter": "Chapter III: Calving Narrows",
+    "name": "Tidal Ice Lock",
+    "description": "Pure Zero-Friction! Use bead-to-bead collisions on Row 0 and basalt stops to anchor counters.",
+    "rows": 4,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "zero",
+    "startFriction": "zero",
+    "frictionInterval": 0,
+    "timerSeconds": 45,
+    "calvingEnabled": true,
+    "calvingSeconds": 47,
+    "rocks": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 4
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 1
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "val": 5
+      }
+    ],
+    "targets": [
+      0,
+      0,
+      11,
+      4,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.75,
+        "startOffset": 0
+      },
+      {
+        "col": 3,
+        "speed": 0.75,
+        "startOffset": 0.5
+      }
+    ],
+    "parMoves": 5
   }
 ];
