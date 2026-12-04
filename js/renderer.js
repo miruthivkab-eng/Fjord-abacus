@@ -349,13 +349,200 @@ window.FjordRenderer = (() => {
     ctx.restore();
   }
 
+  function drawIcebergs(ctx, layout, state, time) {
+    const { cell, colX, originY, rowY } = layout;
+    ctx.save();
+
+    for (const berg of state.icebergs) {
+      const bx = colX(berg.col) + cell / 2;
+      // berg.rowPos spans [-1.1, level.rows + 0.9]
+      const clampedRow = Math.max(0, Math.min(state.level.rows - 1, Math.floor(berg.rowPos)));
+      const frac = berg.rowPos - Math.floor(berg.rowPos);
+      const baseRowY = berg.rowPos < 0
+        ? originY + berg.rowPos * cell
+        : berg.rowPos >= state.level.rows
+          ? rowY(state.level.rows - 1) + (berg.rowPos - (state.level.rows - 1)) * cell
+          : rowY(clampedRow) + frac * cell;
+      const by = baseRowY + cell / 2;
+
+      const r = cell * 0.36;
+
+      // Warning pulse ahead of iceberg
+      ctx.beginPath();
+      ctx.arc(bx, by + r * 0.65, r * 0.45, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(186, 230, 253, ${0.15 + Math.sin(time * 8) * 0.08})`;
+      ctx.fill();
+
+      // Jagged iceberg polygon
+      ctx.beginPath();
+      ctx.moveTo(bx, by - r);
+      ctx.lineTo(bx + r * 0.85, by - r * 0.35);
+      ctx.lineTo(bx + r * 0.95, by + r * 0.45);
+      ctx.lineTo(bx + r * 0.3, by + r * 0.95);
+      ctx.lineTo(bx - r * 0.6, by + r * 0.85);
+      ctx.lineTo(bx - r * 0.95, by + r * 0.15);
+      ctx.lineTo(bx - r * 0.65, by - r * 0.65);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(bx - r, by - r, bx + r, by + r);
+      grad.addColorStop(0, "#f0f9ff");
+      grad.addColorStop(0.55, "#7dd3fc");
+      grad.addColorStop(1, "#0284c7");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Inner crystal facet line
+      ctx.beginPath();
+      ctx.moveTo(bx, by - r * 0.85);
+      ctx.lineTo(bx + r * 0.15, by + r * 0.1);
+      ctx.lineTo(bx - r * 0.5, by + r * 0.65);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBeads(ctx, layout, state, time) {
+    const { cell, rowY, colX } = layout;
+    ctx.save();
+
+    for (const bead of state.beads) {
+      const bx = colX(bead.animCol) + cell / 2;
+      const by = rowY(bead.row) + cell / 2;
+      const r = cell * 0.33;
+      const selected = bead.id === state.selectedBeadId;
+
+      // Danger indicator if an iceberg is approaching this column within 1.4 rows
+      const inDanger = state.isBeadInIcebergDanger(bead);
+      if (inDanger) {
+        const pulse = 0.55 + Math.sin(time * 14) * 0.45;
+        ctx.beginPath();
+        ctx.arc(bx, by, r + 7, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(251, 113, 133, ${pulse})`;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      // Selection ring
+      if (selected) {
+        ctx.beginPath();
+        ctx.arc(bx, by, r + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = state.frictionState === "zero" ? "#38bdf8" : "#fbbf24";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      // Drop shadow
+      ctx.beginPath();
+      ctx.arc(bx, by + 3, r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+      ctx.fill();
+
+      // Bead body colored by value (1..5)
+      const palettes = {
+        1: ["#38bdf8", "#0369a1"],
+        2: ["#34d399", "#047857"],
+        3: ["#fbbf24", "#b45309"],
+        4: ["#a78bfa", "#6d28d9"],
+        5: ["#fb7185", "#be123c"]
+      };
+      const [cTop, cBot] = palettes[bead.val] || ["#e2e8f0", "#475569"];
+      const grad = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, r * 0.15, bx, by, r);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.28, cTop);
+      grad.addColorStop(1, cBot);
+
+      ctx.beginPath();
+      ctx.arc(bx, by, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = selected ? "#ffffff" : "rgba(255, 255, 255, 0.45)";
+      ctx.lineWidth = selected ? 2.2 : 1.3;
+      ctx.stroke();
+
+      // Value numeral
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 ${Math.round(cell * 0.32)}px 'Segoe UI', sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 4;
+      ctx.fillText(String(bead.val), bx, by + 1);
+      ctx.shadowBlur = 0;
+
+      // On-canvas directional click buttons around selected bead
+      if (selected && state.status === "playing" && !bead.moving) {
+        const previews = state.getSlidePreviews(bead);
+        if (previews.left !== null && previews.left !== bead.col) {
+          drawDirChip(ctx, bx - r - 12, by, "◀", state.frictionState);
+        }
+        if (previews.right !== null && previews.right !== bead.col) {
+          drawDirChip(ctx, bx + r + 12, by, "▶", state.frictionState);
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawDirChip(ctx, x, y, symbol, frictionState) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(7, 19, 29, 0.9)";
+    ctx.fill();
+    ctx.strokeStyle = frictionState === "zero" ? "#38bdf8" : "#fbbf24";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 10px 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(symbol, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawParticlesAndPopups(ctx, layout, state) {
+    ctx.save();
+    for (const p of state.particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    for (const pop of state.popups) {
+      ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / 0.5));
+      ctx.font = "800 14px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = pop.color;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+      ctx.shadowBlur = 6;
+      ctx.fillText(pop.text, pop.x, pop.y);
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
 
   function render(ctx, width, height, state, time) {
     const layout = computeLayout(width, height, state.level);
     drawWaterAndFjord(ctx, layout, state, time);
     drawRigAndChannels(ctx, layout, state, time);
     drawColumnLedgers(ctx, layout, state);
+    drawSlidePreviews(ctx, layout, state);
+    drawIcebergs(ctx, layout, state, time);
+    drawBeads(ctx, layout, state, time);
+    drawParticlesAndPopups(ctx, layout, state);
     return layout;
   }
+
   return { render, computeLayout };
 })();
