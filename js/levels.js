@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (15 / 20)
+// Fjord Abacus Phases (18 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -1084,5 +1084,292 @@ window.FJORD_LEVELS = [
       }
     ],
     "parMoves": 6
+  },
+  {
+    "id": 16,
+    "chapter": "Chapter IV: Elder Fjord Ledger",
+    "name": "Deep Current Abacus",
+    "description": "5-row deep fjord rig with interleaved basalt islands and 4.5s alternating friction.",
+    "rows": 5,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 4.5,
+    "timerSeconds": 48,
+    "calvingEnabled": true,
+    "calvingSeconds": 50,
+    "rocks": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "val": 4
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "val": 5
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "val": 1
+      },
+      {
+        "row": 4,
+        "col": 2,
+        "val": 3
+      }
+    ],
+    "targets": [
+      0,
+      7,
+      7,
+      3,
+      1
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.88,
+        "startOffset": 0
+      },
+      {
+        "col": 3,
+        "speed": 0.88,
+        "startOffset": 0.5
+      }
+    ],
+    "parMoves": 7
+  },
+  {
+    "id": 17,
+    "chapter": "Chapter IV: Elder Fjord Ledger",
+    "name": "Slick Horizon",
+    "description": "Pure Zero-Friction 5x5 master glide! Every bead must use a rock or sibling bead as its brake.",
+    "rows": 5,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "zero",
+    "startFriction": "zero",
+    "frictionInterval": 0,
+    "timerSeconds": 45,
+    "calvingEnabled": true,
+    "calvingSeconds": 47,
+    "rocks": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 5
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "val": 4
+      },
+      {
+        "row": 4,
+        "col": 0,
+        "val": 1
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "val": 2
+      }
+    ],
+    "targets": [
+      0,
+      7,
+      8,
+      5,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.9,
+        "startOffset": 0.3
+      }
+    ],
+    "parMoves": 7
+  },
+  {
+    "id": 18,
+    "chapter": "Chapter IV: Elder Fjord Ledger",
+    "name": "Split-Fjord Bastion",
+    "description": "Dual-target 6-column bastion with rapid 4s room shifts and triple iceberg patrols.",
+    "rows": 4,
+    "cols": 6,
+    "splitRow": 2,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 4,
+    "timerSeconds": 45,
+    "calvingEnabled": true,
+    "calvingSeconds": 46,
+    "rocks": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 4
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "val": 1
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "val": 5
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "val": 3
+      }
+    ],
+    "targets": null,
+    "upperTargets": [
+      0,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "lowerTargets": [
+      0,
+      2,
+      5,
+      3,
+      0,
+      0
+    ],
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.88,
+        "startOffset": 0.1
+      },
+      {
+        "col": 3,
+        "speed": 0.88,
+        "startOffset": 0.45
+      },
+      {
+        "col": 4,
+        "speed": 0.88,
+        "startOffset": 0.8
+      }
+    ],
+    "parMoves": 8
   }
 ];
