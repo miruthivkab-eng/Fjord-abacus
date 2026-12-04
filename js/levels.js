@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (8 / 20)
+// Fjord Abacus Phases (10 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -498,5 +498,165 @@ window.FJORD_LEVELS = [
       }
     ],
     "parMoves": 5
+  },
+  {
+    "id": 9,
+    "chapter": "Chapter II: Glacial Split",
+    "name": "Split Channel Crossfire",
+    "description": "Dual-target split lanes across 5 columns with two counter-drifting calving icebergs.",
+    "rows": 4,
+    "cols": 5,
+    "splitRow": 2,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 5.5,
+    "timerSeconds": 50,
+    "calvingEnabled": true,
+    "calvingSeconds": 52,
+    "rocks": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "val": 1
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "val": 4
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "val": 2
+      }
+    ],
+    "targets": null,
+    "upperTargets": [
+      0,
+      3,
+      0,
+      3,
+      0
+    ],
+    "lowerTargets": [
+      0,
+      4,
+      2,
+      0,
+      0
+    ],
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.72,
+        "startOffset": 0
+      },
+      {
+        "col": 3,
+        "speed": 0.72,
+        "startOffset": 0.55
+      }
+    ],
+    "parMoves": 6
+  },
+  {
+    "id": 10,
+    "chapter": "Chapter II: Glacial Split",
+    "name": "Glacier Lockout",
+    "description": "Tighter 46s Ledger Lock! Ride the initial Zero-Friction glide before rooms shift to packed frost.",
+    "rows": 4,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "zero",
+    "frictionInterval": 5,
+    "timerSeconds": 46,
+    "calvingEnabled": true,
+    "calvingSeconds": 48,
+    "rocks": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 5
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 2
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "val": 4
+      }
+    ],
+    "targets": [
+      3,
+      4,
+      0,
+      7,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.85,
+        "startOffset": 0.25
+      }
+    ],
+    "parMoves": 6
   }
 ];
