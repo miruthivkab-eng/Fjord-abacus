@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (2 / 20)
+// Fjord Abacus Phases (5 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -112,6 +112,181 @@ window.FJORD_LEVELS = [
         "col": 2,
         "speed": 0.72,
         "startOffset": 0.1
+      }
+    ],
+    "parMoves": 5
+  },
+  {
+    "id": 3,
+    "chapter": "Chapter I: Frostbite Channels",
+    "name": "Black Ice Drift",
+    "description": "Pure Zero-Friction black ice! Beads glide until hitting a fjord wall, basalt rock, or another bead.",
+    "rows": 3,
+    "cols": 4,
+    "splitRow": null,
+    "frictionMode": "zero",
+    "startFriction": "zero",
+    "frictionInterval": 0,
+    "timerSeconds": 55,
+    "calvingEnabled": true,
+    "calvingSeconds": 58,
+    "rocks": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "val": 2
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "val": 4
+      }
+    ],
+    "targets": [
+      2,
+      3,
+      4,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [],
+    "parMoves": 3
+  },
+  {
+    "id": 4,
+    "chapter": "Chapter I: Frostbite Channels",
+    "name": "Narrow Gateways",
+    "description": "Steer around basalt reefs in High-Friction grip while a calving iceberg sweeps through Column 3.",
+    "rows": 3,
+    "cols": 4,
+    "splitRow": null,
+    "frictionMode": "high",
+    "startFriction": "high",
+    "frictionInterval": 0,
+    "timerSeconds": 55,
+    "calvingEnabled": true,
+    "calvingSeconds": 56,
+    "rocks": [
+      [
+        1,
+        2
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "val": 1
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "val": 2
+      }
+    ],
+    "targets": [
+      2,
+      5,
+      0,
+      1
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.65,
+        "startOffset": 0.3
+      }
+    ],
+    "parMoves": 6
+  },
+  {
+    "id": 5,
+    "chapter": "Chapter I: Frostbite Channels",
+    "name": "First Alternating Surge",
+    "description": "Use Zero-Friction to shoot across 5 columns, then use High-Friction grip to tuck beads precisely.",
+    "rows": 3,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "zero",
+    "frictionInterval": 6.5,
+    "timerSeconds": 55,
+    "calvingEnabled": true,
+    "calvingSeconds": 58,
+    "rocks": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "val": 1
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "val": 4
+      }
+    ],
+    "targets": [
+      1,
+      0,
+      7,
+      2,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.68,
+        "startOffset": 0.5
       }
     ],
     "parMoves": 5
