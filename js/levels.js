@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (5 / 20)
+// Fjord Abacus Phases (8 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -287,6 +287,214 @@ window.FJORD_LEVELS = [
         "col": 2,
         "speed": 0.68,
         "startOffset": 0.5
+      }
+    ],
+    "parMoves": 5
+  },
+  {
+    "id": 6,
+    "chapter": "Chapter II: Glacial Split",
+    "name": "Twin Fjord Arms",
+    "description": "Split-lane dual targets across 4 columns. Use basalt stops in Zero-Friction and watch the cycling icebergs.",
+    "rows": 4,
+    "cols": 4,
+    "splitRow": 2,
+    "frictionMode": "alternating",
+    "startFriction": "zero",
+    "frictionInterval": 6,
+    "timerSeconds": 52,
+    "calvingEnabled": true,
+    "calvingSeconds": 54,
+    "rocks": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "val": 3
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 4
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "val": 1
+      }
+    ],
+    "targets": null,
+    "upperTargets": [
+      3,
+      0,
+      2,
+      0
+    ],
+    "lowerTargets": [
+      0,
+      1,
+      0,
+      4
+    ],
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.62,
+        "startOffset": 0
+      },
+      {
+        "col": 2,
+        "speed": 0.62,
+        "startOffset": 0.5
+      }
+    ],
+    "parMoves": 4
+  },
+  {
+    "id": 7,
+    "chapter": "Chapter II: Glacial Split",
+    "name": "Mirror Ice Slalom",
+    "description": "Pure Zero-Friction! Stack beads against each other to stop in exact target columns.",
+    "rows": 3,
+    "cols": 5,
+    "splitRow": null,
+    "frictionMode": "zero",
+    "startFriction": "zero",
+    "frictionInterval": 0,
+    "timerSeconds": 50,
+    "calvingEnabled": true,
+    "calvingSeconds": 52,
+    "rocks": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "val": 1
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 4
+      }
+    ],
+    "targets": [
+      0,
+      0,
+      7,
+      2,
+      1
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.7,
+        "startOffset": 0.4
+      }
+    ],
+    "parMoves": 4
+  },
+  {
+    "id": 8,
+    "chapter": "Chapter II: Glacial Split",
+    "name": "Ledger Under Pressure",
+    "description": "Heavier rune counters and 5.5s friction alternations across a reef-studded channel.",
+    "rows": 4,
+    "cols": 4,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 5.5,
+    "timerSeconds": 48,
+    "calvingEnabled": true,
+    "calvingSeconds": 50,
+    "rocks": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 2,
+        "val": 4
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "val": 2
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "val": 5
+      }
+    ],
+    "targets": [
+      2,
+      8,
+      0,
+      4
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.78,
+        "startOffset": 0.2
       }
     ],
     "parMoves": 5
