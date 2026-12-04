@@ -1,4 +1,4 @@
-// Fjord Abacus Phases (13 / 20)
+// Fjord Abacus Phases (15 / 20)
 window.FJORD_LEVELS = [
   {
     "id": 1,
@@ -906,5 +906,183 @@ window.FJORD_LEVELS = [
       }
     ],
     "parMoves": 5
+  },
+  {
+    "id": 14,
+    "chapter": "Chapter III: Calving Narrows",
+    "name": "Frostbite Relay",
+    "description": "6-column wide fjord channel! High-speed Zero-Friction glides paired with 4.5s High-Friction fine-tuning.",
+    "rows": 4,
+    "cols": 6,
+    "splitRow": null,
+    "frictionMode": "alternating",
+    "startFriction": "high",
+    "frictionInterval": 4.5,
+    "timerSeconds": 48,
+    "calvingEnabled": true,
+    "calvingSeconds": 50,
+    "rocks": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 4
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "val": 2
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "val": 3
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "val": 5
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "val": 1
+      }
+    ],
+    "targets": [
+      0,
+      5,
+      4,
+      4,
+      2,
+      0
+    ],
+    "upperTargets": null,
+    "lowerTargets": null,
+    "icebergs": [
+      {
+        "col": 2,
+        "speed": 0.82,
+        "startOffset": 0.15
+      },
+      {
+        "col": 4,
+        "speed": 0.82,
+        "startOffset": 0.65
+      }
+    ],
+    "parMoves": 6
+  },
+  {
+    "id": 15,
+    "chapter": "Chapter III: Calving Narrows",
+    "name": "Twin-Channel Crunch",
+    "description": "6-column split-lane crunch! Calving tide closes fast—balance both ledgers before 44s expires.",
+    "rows": 4,
+    "cols": 6,
+    "splitRow": 2,
+    "frictionMode": "alternating",
+    "startFriction": "zero",
+    "frictionInterval": 4.5,
+    "timerSeconds": 44,
+    "calvingEnabled": true,
+    "calvingSeconds": 45,
+    "rocks": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "beads": [
+      {
+        "row": 0,
+        "col": 0,
+        "val": 3
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "val": 4
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "val": 1
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "val": 2
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "val": 5
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "val": 2
+      }
+    ],
+    "targets": null,
+    "upperTargets": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      0
+    ],
+    "lowerTargets": [
+      0,
+      0,
+      5,
+      2,
+      2,
+      0
+    ],
+    "icebergs": [
+      {
+        "col": 1,
+        "speed": 0.86,
+        "startOffset": 0.2
+      },
+      {
+        "col": 3,
+        "speed": 0.86,
+        "startOffset": 0.7
+      }
+    ],
+    "parMoves": 6
   }
 ];
