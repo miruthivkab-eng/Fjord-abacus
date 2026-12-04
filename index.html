@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fjord Abacus — Glacier Strategy Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="brand-icon" aria-hidden="true">&#10052;</span>
+        <div>
+          <h1 class="brand-title">FJORD ABACUS</h1>
+          <p class="brand-sub" id="phase-subtitle">Phase 1 / 20 &bull; Controlled Tutorial</p>
+        </div>
+      </div>
+
+      <div class="hud-telemetry">
+        <div class="stat-pill friction-pill" id="friction-pill" data-state="high">
+          <span class="pill-label">ROOM FRICTION</span>
+          <span class="pill-value" id="friction-label">HIGH FRICTION (1-Step)</span>
+          <div class="pill-bar-track"><div class="pill-bar-fill" id="friction-bar"></div></div>
+        </div>
+
+        <div class="stat-pill timer-pill" id="timer-pill">
+          <span class="pill-label">LEDGER LOCK</span>
+          <span class="pill-value" id="timer-label">60.0s</span>
+          <div class="pill-bar-track"><div class="pill-bar-fill" id="timer-bar"></div></div>
+        </div>
+
+        <div class="stat-pill calving-pill" id="calving-pill">
+          <span class="pill-label">CALVING ROUTE</span>
+          <span class="pill-value" id="calving-label">CLEAR</span>
+          <div class="pill-bar-track"><div class="pill-bar-fill" id="calving-bar"></div></div>
+        </div>
+
+        <div class="stat-pill moves-pill">
+          <span class="pill-label">MOVES</span>
+          <span class="pill-value" id="moves-label">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="hud-btn" id="btn-phases" title="Select any of the 20 phases">20 Phases</button>
+        <button class="hud-btn" id="btn-undo" title="Undo last slide (Z)">Undo (Z)</button>
+        <button class="hud-btn" id="btn-restart" title="Instant Restart (R)">Restart (R)</button>
+        <button class="hud-btn icon-btn" id="btn-sound" title="Toggle Sound (M)" aria-label="Toggle Sound">&#128266;</button>
+      </div>
+    </header>
+
+    <!-- Single-Screen Canvas Stage -->
+    <main class="stage-wrap" id="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Live Objective Banner -->
+      <div class="objective-strip" id="objective-strip">
+        <span class="obj-badge" id="chapter-badge">CHAPTER I</span>
+        <span class="obj-text" id="objective-text">Slide beads along fjord channels to match every column sum before the ledger locks.</span>
+        <span class="controls-hint">Click/Drag or Arrow/WASD &bull; Z Undo &bull; R Restart</span>
+      </div>
+
+      <!-- Start / Title Overlay -->
+      <div class="overlay active" id="overlay-menu">
+        <div class="modal-card">
+          <div class="modal-kicker">GLACIER-FLOE STRATEGY &bull; 20 PHASES</div>
+          <h2>FJORD ABACUS</h2>
+          <p class="modal-desc">
+            Operate glacier-floe abacus rigs across narrow fjord channels. Slide rune bead counters to balance every column sum before the ledger locks—while rooms alternate between <strong>High-Friction (1-step grip)</strong> and <strong>Zero-Friction (full ice glide)</strong> and calving icebergs threaten to block the route.
+          </p>
+          <div class="mechanic-grid">
+            <div class="mech-item">
+              <span class="mech-dot high"></span>
+              <div>
+                <strong>High Friction</strong>
+                <small>Beads grip packed frost and slide 1 slot per move.</small>
+              </div>
+            </div>
+            <div class="mech-item">
+              <span class="mech-dot zero"></span>
+              <div>
+                <strong>Zero Friction</strong>
+                <small>Beads glide across black ice until hitting a wall, bead, or iceberg.</small>
+              </div>
+            </div>
+            <div class="mech-item">
+              <span class="mech-dot berg"></span>
+              <div>
+                <strong>Calving Icebergs</strong>
+                <small>Block channel routes and collide dynamically with sliding beads.</small>
+              </div>
+            </div>
+          </div>
+          <div class="modal-buttons">
+            <button class="primary-btn" id="btn-start">Start Phase 1</button>
+            <button class="secondary-btn" id="btn-menu-phases">Browse All 20 Phases</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win Overlay -->
+      <div class="overlay" id="overlay-win">
+        <div class="modal-card win-card">
+          <div class="modal-kicker" id="win-kicker">LEDGER BALANCED</div>
+          <h2 id="win-title">Phase Complete!</h2>
+          <div class="stars-row" id="win-stars">&#9733;&#9733;&#9733;</div>
+          <p class="modal-desc" id="win-summary">All fjord columns balanced before the ledger locked.</p>
+          <div class="result-stats" id="win-stats"></div>
+          <div class="modal-buttons">
+            <button class="primary-btn" id="btn-next-phase">Next Phase (Space)</button>
+            <button class="secondary-btn" id="btn-win-replay">Replay (R)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lose Overlay -->
+      <div class="overlay" id="overlay-lose">
+        <div class="modal-card lose-card">
+          <div class="modal-kicker">CHANNEL SEALED</div>
+          <h2 id="lose-title">Ledger Locked!</h2>
+          <p class="modal-desc" id="lose-reason">Time expired before all column sums balanced.</p>
+          <div class="modal-buttons">
+            <button class="primary-btn" id="btn-lose-retry">Instant Restart (R)</button>
+            <button class="secondary-btn" id="btn-lose-phases">Select Phase</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20-Phase Selector Drawer -->
+      <div class="overlay" id="overlay-phases">
+        <div class="modal-card phases-card">
+          <div class="phases-header">
+            <div>
+              <div class="modal-kicker">EXPEDITION LOG</div>
+              <h2>20 Fjord Phases</h2>
+            </div>
+            <button class="hud-btn" id="btn-close-phases">Close (Esc)</button>
+          </div>
+          <div class="phases-grid" id="phases-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
